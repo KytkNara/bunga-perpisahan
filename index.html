@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perpisahan Untuk Guru Tercinta</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow-x:hidden;
+    font-family:Arial, sans-serif;
+    min-height:100vh;
+    background:linear-gradient(to bottom,#08111f,#132238,#1f3552,#ffb6c1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:40px 20px;
+}
+
+.container{
+    position:relative;
+    z-index:5;
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.letter{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    padding:40px 25px;
+    border-radius:30px;
+    width:100%;
+    max-width:850px;
+    box-shadow:0 0 40px rgba(0,0,0,0.3);
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:60px;
+    color:white;
+    margin-bottom:25px;
+    text-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+p{
+    max-width:700px;
+    margin:auto;
+    font-size:21px;
+    line-height:1.9;
+    color:white;
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(255,255,255,0.08);
+}
+
+.flower-area{
+    position:relative;
+    width:300px;
+    height:420px;
+    margin:50px auto;
+}
+
+.stem{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:10px;
+    height:0;
+    background:#2e8b57;
+    border-radius:20px;
+    z-index:-1;
+
+    animation:growStem 5s ease forwards;
+}
+
+.leaf1,
+.leaf2{
+    bottom:200px;
+    right:80px;
+    transform:rotate(30deg) scale(0);
+    animation:growLeaf 1s ease forwards;
+    animation-delay:3.5s;
+}
+
+.flower{
+    position:absolute;
+    top:20px;
+    left:50%;
+    width:180px;
+    height:180px;
+    transform:translateX(-50%) scale(0);
+    
+    animation:
+    bloom 2.5s ease forwards 4.5s,
+    spin 18s linear infinite 7s;
+}
+
+/* Kelopak */
+.petal{
+    position:absolute;
+    width:75px;
+    height:75px;
+    background:#ff69b4;
+    border-radius:50%;
+    opacity:0.9;
+}
+
+/* Tengah bunga */
+.center{
+    position:absolute;
+    width:75px;
+    height:75px;
+    background:gold;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:5;
+    box-shadow:0 0 20px rgba(255,215,0,0.7);
+}
+
+/* Posisi kelopak */
+.p1{
+    top:0;
+    left:52px;
+}
+
+.p2{
+    top:22px;
+    left:102px;
+}
+
+.p3{
+    top:75px;
+    left:102px;
+}
+
+.p4{
+    top:125px;
+    left:52px;
+}
+
+.p5{
+    top:75px;
+    left:2px;
+}
+
+.p6{
+    top:22px;
+    left:2px;
+}
+
+.p7{
+    top:35px;
+    left:52px;
+    opacity:0;
+}
+
+.p8{
+    top:35px;
+    left:52px;
+    opacity:0;
+}
+
+.petal{
+    position:absolute;
+    width:70px;
+    height:70px;
+    background:#ff69b4;
+    border-radius:50%;
+    opacity:0.9;
+}
+
+.center{
+    position:absolute;
+    width:72px;
+    height:72px;
+    background:gold;
+    border-radius:50%;
+
+    top:52%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:5;
+
+    box-shadow:
+    0 0 20px rgba(255,215,0,0.7),
+    0 0 40px rgba(255,215,0,0.4);
+}
+
+.p1{top:0; left:50px;}
+.p2{top:20px; left:100px;}
+.p3{top:70px; left:110px;}
+.p4{top:120px; left:80px;}
+.p5{top:120px; left:20px;}
+.p6{top:70px; left:-10px;}
+.p7{top:20px; left:0;}
+.p8{top:50px; left:50px;}
+
+.sakura{
+    position:absolute;
+    top:-50px;
+    color:white;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+.footer{
+    margin-top:30px;
+    color:white;
+}
+
+.footer h2{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.small{
+    font-size:18px;
+    opacity:0.8;
+    background:none;
+    box-shadow:none;
+}
+
+@keyframes growStem{
+    from{
+        height:0;
+    }
+    to{
+        height:260px;
+    }
+}
+
+@keyframes growLeaf{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes bloom{
+    0%{
+        transform:translateX(-50%) scale(0) rotate(-180deg);
+        opacity:0;
+    }
+
+    60%{
+        transform:translateX(-50%) scale(1.2) rotate(10deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateX(-50%) scale(1) rotate(0deg);
+        opacity:1;
+    }
+}
+    to{height:220px;}
+
+
+@keyframes spin{
+    from{transform:translateX(-50%) rotate(0deg);}
+    to{transform:translateX(-50%) rotate(360deg);}
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:38px;
+    }
+
+    p{
+        font-size:17px;
+        line-height:1.7;
+    }
+
+    .flower-area{
+        transform:scale(0.75);
+    }
+
+    .footer h2{
+        font-size:26px;
+    }
+}
+
+.moon{
+    position:absolute;
+    top:60px;
+    right:80px;
+    width:120px;
+    height:120px;
+    background:#fff7cc;
+    border-radius:50%;
+    box-shadow:0 0 50px #fff7cc;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+    p{
+        font-size:17px;
+    }
+
+    .flower-area{
+        transform:scale(0.8);
+    }
+
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="https://files.catbox.moe/8xq1wq.mp3" type="audio/mpeg">
+</audio>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<div class="container">
+
+    <div class="letter">
+        <h1>Untuk Guru Tercinta 🌸</h1>
+
+        <p>
+            Terima kasih untuk setiap ilmu,
+            nasihat, kesabaran, dan perhatian
+            yang telah Bapak/Ibu berikan kepada kami.
+            <br><br>
+            Waktu mungkin akan memisahkan langkah kita,
+            namun semua kenangan di kelas,
+            tawa, cerita, dan pelajaran hidup
+            akan selalu tinggal di hati kami.
+            <br><br>
+            Kami hanyalah murid biasa,
+            tetapi berkat Bapak/Ibu,
+            kami belajar menjadi pribadi yang lebih baik.
+        </p>
+
+        <div class="flower-area">
+            <div class="stem"></div>
+            <div class="leaf1"></div>
+            <div class="leaf2"></div>
+
+            <div class="flower">
+                <div class="petal p1"></div>
+                <div class="petal p2"></div>
+                <div class="petal p3"></div>
+                <div class="petal p4"></div>
+                <div class="petal p5"></div>
+                <div class="petal p6"></div>
+                <div class="petal p7"></div>
+                <div class="petal p8"></div>
+                <div class="center"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Selamat Menempuh Perjalanan Baru ✨</h2>
+            <p class="small">
+                Dari murid yang akan selalu mengingat jasa gurunya.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+for(let i=0;i<40;i++){
+    const sakura=document.createElement('div');
+    sakura.classList.add('sakura');
+    sakura.innerHTML='🌸';
+
+    sakura.style.left=Math.random()*100+'vw';
+    sakura.style.animationDuration=(5+Math.random()*8)+'s';
+    sakura.style.animationDelay=Math.random()*5+'s';
+    sakura.style.fontSize=(18+Math.random()*25)+'px';
+
+    document.body.appendChild(sakura);
+}
+
+for(let i=0;i<80;i++){
+    const star=document.createElement('div');
+    star.classList.add('star');
+
+    star.style.left=Math.random()*100+'vw';
+    star.style.top=Math.random()*100+'vh';
+    star.style.animationDelay=Math.random()*3+'s';
+
+    document.querySelector('.stars').appendChild(star);
+}
+</script>
+
+</body>
+</html>
+
